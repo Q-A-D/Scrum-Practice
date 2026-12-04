@@ -3,9 +3,11 @@ const nameInput = document.getElementById('name');
 const list = document.getElementById('tasks');
 const count = document.getElementById('count');
 let tasks = [];
+try { tasks = JSON.parse(localStorage.getItem("studyTasks") || "[]"); if (!Array.isArray(tasks)) tasks = []; } catch {}
 function render() {
+    try { localStorage.setItem("studyTasks", JSON.stringify(tasks)); } catch {}
     list.replaceChildren();
-    count.textContent = 'Всего задач: ' + tasks.length;
+    count.textContent = 'Всего задач: ' + tasks.length + ' | Готово: ' + tasks.filter(t => t.status === 'Done').length;
     tasks.forEach((task, i) => {
         const li = document.createElement('li');
         const title = document.createElement('span');
